@@ -1,4 +1,5 @@
-const BASE = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const BASE = "https://selfcare-app-nd7x.onrender.com/api";
+
 const USER_ID = 'default'; // Replace with auth userId when login added
 
 export const api = {
@@ -10,18 +11,23 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     }).then(r => r.json()),
+
   updateTask: (taskId, data) =>
     fetch(`${BASE}/tasks/${USER_ID}/${taskId}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     }).then(r => r.json()),
+
   deleteTask: (taskId) =>
-    fetch(`${BASE}/tasks/${USER_ID}/${taskId}`, { method: 'DELETE' }).then(r => r.json()),
+    fetch(`${BASE}/tasks/${USER_ID}/${taskId}`, {
+      method: 'DELETE'
+    }).then(r => r.json()),
 
   // Completions
   getCompletions: (date) =>
     fetch(`${BASE}/completions/${USER_ID}/${date}`).then(r => r.json()),
+
   toggleCompletion: (taskId, date, completed) =>
     fetch(`${BASE}/completions/${USER_ID}`, {
       method: 'POST',
